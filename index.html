@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ашық Ұстаз — педагог конкурсының ашық порталы</title>
+<meta name="claude:search" content="Ашық Ұстаз – мектепке педагог қабылдау конкурсын ашық ететін сайттың студенттік прототипі. Бос орындар картасы мен тізімі, бос орынның шынайылығын тексеру, бағалау парағы бойынша балл калькуляторы, конкурс нәтижелерінің ашық рейтингі, алаяқтықты тану тесті, шағым формасы және тәуекел статистикасы бар. Мемлекеттік жұмыс порталы мен сыбайлас жемқорлыққа қарсы ақпараттық сайттың қоспасына ұқсайды.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123545);--ink:light-dark(#13242e,#e8efe9);--mut:light-dark(#4d5e66,#a6b6bb);--line:light-dark(#d9dccd,#24414f);--card:light-dark(#ffffff,#132a36);--br:light-dark(#a8551b,#e0965a);--acc:light-dark(#d6127e,#ff5cad);--ok:light-dark(#1d7a46,#5fd08f);--warn:light-dark(#b23b0e,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:19px;font-weight:700}
+a{color:var(--acc)}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.mut{color:var(--mut)}.small{font-size:13px}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:0 18px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;width:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.view{display:none;padding:40px 0 56px}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;gap:16px}.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--sea)}
+.flag{color:var(--warn);font-weight:600}.good{color:var(--ok);font-weight:600}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 20px Montserrat,sans-serif;color:var(--bg);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--acc);display:inline-block}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{color:var(--bg);text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap;font-size:15px;opacity:.8}
+nav a.on{opacity:1;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.free{background:var(--acc);color:#fff;text-align:center;font-weight:600;font-size:14px;padding:7px 12px}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home"><i></i>Ашық Ұстаз</a>
+<nav id="nav">
+<a href="#home">Басты бет</a><a href="#vacancies">Бос орындар</a><a href="#calc">Балл калькуляторы</a><a href="#results">Ашық нәтиже</a><a href="#check">Алаяқты тексер</a><a href="#report">Хабарлау</a><a href="#stats">Тәуекел статистикасы</a>
+</nav></div></header>
+<div class="free">Конкурсқа қатысу тегін. Орынды «сатып беремін» деген әрбір ұсыныс — алаяқтық не пара. Сенім телефоны: 1424</div>
+
+<!-- HOME -->
+<style>
+.hero{background:var(--sea)}.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-top:36px;padding-bottom:36px}
+.hero p{font-size:18px;max-width:34em}.hero .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.map{background:var(--bg);border-radius:16px;border:1px solid var(--line);padding:10px}
+.map svg{width:100%;height:auto;display:block}.pin{cursor:pointer}.pin:hover circle,.pin:focus circle{fill:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.kpi b{display:block;font:800 34px Montserrat,sans-serif}.kpi span{color:var(--mut);font-size:14px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.how .card b{font:800 15px Montserrat;color:var(--br)}
+@media(max-width:860px){.hero .wrap,.kpis,.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.kpis,.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-home" style="padding-top:0">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Мұғалім орны сатылмайды — ол ашық конкурста ұтылады</h1>
+<p>Маңғыстаудағы барлық мектептің бос орны, конкурс шарттары, әр үміткердің балы мен жеңімпаздың неге жеңгені — бір сайтта. Делдалдың «шешіп беремін» деген сөзін енді екі минутта тексере аласыз.</p>
+<div class="btns"><button onclick="location.hash='vacancies'">Бос орын іздеу</button><button class="ghost" onclick="location.hash='check'">Ұсынысты тексеру</button></div>
+</div>
+<div class="map" aria-label="Маңғыстау облысының бос орындар картасы">
+<svg viewBox="0 0 560 400" id="mapsvg" role="img">
+<rect width="560" height="400" fill="var(--sea)" rx="10"/>
+<path d="M120 40 L470 30 L520 120 L530 260 L470 370 L300 380 L230 330 L170 300 L150 250 L95 230 L70 170 L100 120 Z" fill="var(--bg)" stroke="var(--br)" stroke-width="2"/>
+<path d="M150 90 C230 110 300 80 380 120 M140 190 C230 200 330 170 470 210 M200 300 C280 280 360 300 460 300" fill="none" stroke="var(--br)" stroke-opacity=".35" stroke-dasharray="4 5"/>
+<text x="24" y="210" fill="var(--mut)" font-size="14" font-style="italic">Каспий теңізі</text>
+<g id="pins"></g>
+</svg>
+<p class="small mut" style="margin:6px 4px 0">Схемалық карта. Шеңбер көлемі — бос орын саны. Нүктені басыңыз.</p>
+</div>
+</div></div>
+<div class="wrap">
+<div class="kpis" id="kpis"></div>
+<p class="small mut">Прототиптегі сандар — демо деректер.</p>
+<h2 style="margin-top:36px">Сайт қалай қорғайды</h2>
+<div class="how">
+<div class="card"><b>Бір терезе</b><p>НОБД, enbek.kz және мектеп сайттарындағы барлық хабарландыру бір тізімде, әрқайсысының бірегей коды бар.</p></div>
+<div class="card"><b>Автоматты балл</b><p>Құжаттан бағалау парағы бойынша балл жүйеде есептеледі. Комиссия тек тексереді, өзгертсе — себебін жазады.</p></div>
+<div class="card"><b>Ашық рейтинг</b><p>Конкурс жабылған соң барлық үміткердің балы код арқылы жарияланады, Индонезиядағы CAT live score сияқты.</p></div>
+<div class="card"><b>Қызыл жалау</b><p>Бір ғана үміткер, комиссия балының күрт ауытқуы, қысқа мерзім — жүйе өзі белгілеп, бақылаушыға жібереді.</p></div>
+</div>
+</div>
+</section>
+
+<!-- VACANCIES -->
+<style>
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.vac h3{margin:.3em 0}.vac .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.vac code{font-weight:600;color:var(--br)}.dl{border:0;padding:0;margin:0}
+dialog{border:0;border-radius:16px;padding:0;max-width:620px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}dialog .in{padding:24px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}
+.steps div{font-size:12px;padding:8px 6px;border-top:5px solid var(--line);color:var(--mut)}.steps div.done{border-color:var(--ok);color:var(--ink)}.steps div.now{border-color:var(--acc);color:var(--ink);font-weight:600}
+@media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="view" id="v-vacancies"><div class="wrap">
+<h2>Облыстағы барлық бос орын бір жерде</h2>
+<p class="mut">Хабарландыру НОБД-дан автоматты түрде алынады. Тізімде жоқ «бос орын» туралы айтса — абай болыңыз.</p>
+<div class="filters">
+<label><span class="small mut">Аудан / қала</span><select id="fArea"></select></label>
+<label><span class="small mut">Пән</span><select id="fSubj"></select></label>
+<label><span class="small mut">Оқыту тілі</span><select id="fLang"><option value="">Барлығы</option><option>қазақ</option><option>орыс</option></select></label>
+<label><span class="small mut">Іздеу</span><input id="fQ" placeholder="Мектеп немесе код"></label>
+</div>
+<p class="small mut" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+<p class="small mut">Мектептер мен бос орындар — ойдан құрастырылған демо мысалдар.</p>
+</div>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+</section>
+
+<!-- CALC -->
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.calc form{display:grid;gap:14px}.total{position:sticky;top:110px;text-align:center}
+.total b{font:800 72px Montserrat,sans-serif;display:block;color:var(--acc)}
+.bars div{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.bars span{flex:0 0 9em;text-align:left}.bars i{flex:0 1 auto;max-width:55%}.bars i{display:block;height:12px;border-radius:6px;background:var(--br)}
+@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}.total{position:static}}
+</style>
+<section class="view" id="v-calc"><div class="wrap">
+<h2>Балыңызды конкурсқа дейін біліңіз</h2>
+<p class="mut" style="max-width:46em">Бағалау парағы ашық болса, ешкім «балыңды көтеріп беремін» деп алдай алмайды. Құжатыңызды енгізіңіз — жүйе комиссия қоюға тиіс балды есептейді.</p>
+<div class="calc">
+<form class="card" id="cform"></form>
+<div class="card total"><span class="mut">Сіздің болжамды балыңыз</span><b id="ctot">0</b><div class="bars" id="cbars"></div>
+<p class="small mut">Жеңілдетілген демо: өлшемшарттар 2025 ж. 31 наурыздағы №57/№96 бірлескен бұйрықтың 12-қосымшасына негізделген. Ресми балды тек конкурс комиссиясы бекітеді.</p></div>
+</div>
+</div></section>
+
+<!-- RESULTS -->
+<style>
+.rhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.win td{background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.alerts{display:grid;gap:10px;margin-top:20px}.alert{border-left:6px solid var(--warn);padding:12px 16px;background:var(--card);border-radius:0 10px 10px 0}
+.cm{display:flex;gap:4px;flex-wrap:wrap}.cm span{font-size:12px;padding:2px 6px;border-radius:6px;background:var(--sea)}.cm span.x{background:var(--warn);color:#fff}
+</style>
+<section class="view" id="v-results"><div class="wrap">
+<div class="rhead"><div><h2>Ашық нәтиже: кім, неше балмен, неге жеңді</h2>
+<p class="mut">Конкурс жабылған күні барлық үміткердің балы жеке код бойынша жарияланады. Әр үміткер өз кодын жеке кабинетінен біледі.</p></div>
+<label style="min-width:280px"><span class="small mut">Конкурс</span><select id="rSel"></select></label></div>
+<div class="card scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Орын</th><th>Үміткер коды</th><th>Жүйе есептеген балл</th><th>Комиссия балы (5 мүше)</th><th>Айырма</th><th>Шешім</th></tr></thead><tbody id="rBody"></tbody></table></div>
+<div class="alerts" id="rAlerts"></div>
+<p class="small mut">Демо конкурстар. Нақты жүйеде жеке деректер көрсетілмейді, тек код пен балл.</p>
+</div></section>
+
+<!-- CHECK -->
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}.q p{margin:0 0 8px;font-weight:500}.q label{margin-right:18px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:44px}.q input{width:20px;min-height:20px;margin:0}
+.verdict{margin-top:16px;padding:16px;border-radius:12px;font-weight:600}
+.law{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+@media(max-width:800px){.two,.law{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-check"><div class="wrap">
+<h2>Сізге орын «сатып беремін» деді ме? Тексеріңіз</h2>
+<div class="two">
+<div class="card"><h3>1. Бос орын шын ба?</h3><p class="mut">Делдал айтқан мектеп пен пәнді немесе хабарландыру кодын енгізіңіз.</p>
+<div style="display:flex;gap:8px"><input id="idQ" placeholder="Мысалы: MNG-2026-0412"><button onclick="checkId()">Тексеру</button></div>
+<div id="idRes"></div>
+<h3 style="margin-top:22px">2. Ұсынысқа 6 сұрақ</h3><div id="quiz"></div><button style="margin-top:12px" onclick="judge()">Нәтижені көру</button><div id="verdict"></div></div>
+<div class="card"><h3>Алаяқтық па, пара ма — айырмасы</h3>
+<table><thead><tr><th></th><th>Алаяқтық (ҚК 190-б.)</th><th>Пара (ҚК 366–368-б.)</th></tr></thead><tbody>
+<tr><td>Ақшаны кім алады</td><td>Өкілеттігі жоқ «таныс»</td><td>Директор, бөлім басшысы не делдалы</td></tr>
+<tr><td>Ақша берген адам</td><td>Жәбірленуші</td><td>Өзі де жауапқа тартылады (367-б.)</td></tr></tbody></table>
+<h3 style="margin-top:22px">Сотқа жеткен істер</h3>
+<div class="bars" id="cases"></div>
+<p class="small mut">Дереккөз: жобаның 5-кестесі (сот істері туралы БАҚ материалдары).</p>
+<h3 style="margin-top:18px">Есте сақтаңыз</h3>
+<p>Конкурс тегін. «Резерв», «делдалдық жарна», «конкурстан тыс орын» деген ұғым заңда жоқ. Ақша сұраса — 1424 нөміріне хабарлаңыз.</p></div>
+</div>
+</div></section>
+
+<!-- REPORT -->
+<section class="view" id="v-report"><div class="wrap">
+<h2>Хабарлаңыз — құпиялылығыңыз сақталады</h2>
+<div class="two">
+<form class="card" id="rform" style="display:grid;gap:14px">
+<label><span class="small mut">Не болды</span><select id="rType"><option>Орын үшін ақша сұрады</option><option>Конкурс хабарландыруы жарияланбады</option><option>Комиссия балы әділетсіз</option><option>Құжатты қағазбен ғана қабылдады</option><option>Басқа</option></select></label>
+<label><span class="small mut">Мектеп немесе хабарландыру коды</span><input id="rSch" placeholder="Міндетті емес"></label>
+<label><span class="small mut">Сипаттама</span><textarea id="rTxt" rows="4" placeholder="Кім, қашан, қанша сұрады"></textarea></label>
+<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="rAnon" style="width:22px;min-height:22px" checked> Аты-жөнімсіз жіберу</label>
+<button>Хабарлама жіберу</button><div id="rOk"></div>
+</form>
+<div class="card"><h3>Хабарлама қайда барады</h3>
+<div class="steps"><div class="done">Тіркелді</div><div class="done">Білім бөліміне</div><div class="now">Тексеруде</div><div>Жауап</div><div>Жабылды</div></div>
+<p>Апелляция: конкурс нәтижесімен келіспесеңіз, жоғары тұрған білім басқармасының апелляциялық комиссиясына жүгінесіз. Сайт өтінішті дайын үлгімен толтыруға көмектеседі.</p>
+<p>Пара немесе алаяқтық: Сыбайлас жемқорлыққа қарсы іс-қимыл агенттігінің байланыс орталығы — <b>1424</b>, полиция — <b>102</b>.</p>
+<p class="small mut">Прототипте хабарлама ешқайда жіберілмейді.</p></div>
+</div>
+</div></section>
+
+<!-- STATS -->
+<style>
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.hb div{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:8px 0;font-size:14px}.hb i{display:block;height:16px;border-radius:4px;background:var(--br)}.hb i.hot{background:var(--warn)}
+@media(max-width:800px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-stats"><div class="wrap">
+<h2>Бір ғана үміткер қатысқан конкурс — басты тәуекел белгісі</h2>
+<p class="mut" style="max-width:46em">Конкурсқа бір адам ғана келсе, хабарландыру «өз адамына» жасалған болуы мүмкін. Дашборд аудандарды осындай белгілер бойынша салыстырады, бақылаушылар мен қоғам көреді.</p>
+<div class="sgrid">
+<div class="card"><h3>Бір үміткерлі конкурстар үлесі, %</h3><div class="hb" id="s1"></div></div>
+<div class="card"><h3>Комиссия балы жүйе балынан 3+ балға асқан жағдайлар, %</h3><div class="hb" id="s2"></div></div>
+<div class="card"><h3>Бір бос орынға орташа үміткер</h3><div class="hb" id="s3"></div></div>
+<div class="card"><h3>Біздің сауалнама (21 мұғалім)</h3><div class="hb" id="s4"></div><p class="small mut">Жобаның 2.1-бөліміндегі нақты сауалнама нәтижелері.</p></div>
+</div>
+<p class="small mut">Аудандар бойынша көрсеткіштер — демо деректер.</p>
+</div></section>
+
+<footer style="background:var(--ink);color:var(--bg);padding:26px 0"><div class="wrap small">«Ашық Ұстаз» — Ш. Есенов атындағы КТжИУ студенттерінің «Құқық және жемқорлыққа қарсы мәдениет негіздері» пәні бойынша жоба прототипі, 2026. Ресми сайт емес; нақты конкурсқа өтінім НОБД «Педагогті жұмысқа қабылдау» модулі арқылы беріледі.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const areas=[{n:'Ақтау қ.',x:200,y:250},{n:'Жаңаөзен қ.',x:400,y:300},{n:'Мұнайлы ауд.',x:235,y:215},{n:'Бейнеу ауд.',x:430,y:110},{n:'Түпқараған ауд.',x:150,y:150},{n:'Маңғыстау ауд.',x:320,y:170},{n:'Қарақия ауд.',x:310,y:310}];
+const subs=['Математика','Қазақ тілі','Ағылшын тілі','Информатика','Физика','Бастауыш сынып','Химия','Логопед'];
+const st=['Құжат қабылдау','Құжат қабылдау','Комиссия қарауда','Нәтиже жарияланды'];
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const vac=[];
+for(let i=0;i<46;i++){const a=areas[[0,0,0,1,1,2,2,2,3,4,5,6][Math.floor(rnd()*12)]],s=subs[Math.floor(rnd()*subs.length)];
+vac.push({id:'MNG-2026-'+String(401+i).padStart(4,'0'),area:a.n,sch:'Демо мектеп №'+(1+Math.floor(rnd()*40)),subj:s,lang:rnd()>.3?'қазақ':'орыс',load:[16,18,20,24][Math.floor(rnd()*4)],app:Math.floor(rnd()*9),stage:Math.floor(rnd()*4),end:(10+Math.floor(rnd()*18))+'.12.2026'})}
+
+// map pins + kpis
+$('#pins').innerHTML=areas.map(a=>{const c=vac.filter(v=>v.area===a.n).length;return `<g class="pin" tabindex="0" data-a="${a.n}"><circle cx="${a.x}" cy="${a.y}" r="${8+c*1.6}" fill="var(--br)" fill-opacity=".85" stroke="var(--bg)" stroke-width="2"/><text x="${a.x}" y="${a.y+4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">${c}</text><text x="${a.x}" y="${a.y-14-c*1.6}" text-anchor="middle" fill="var(--ink)" font-size="12">${a.n}</text></g>`}).join('');
+document.querySelectorAll('.pin').forEach(p=>{const go=()=>{$('#fArea').value=p.dataset.a;location.hash='vacancies';renderV()};p.onclick=go;p.onkeydown=e=>{if(e.key==='Enter')go()}});
+const open=vac.filter(v=>v.stage<2).length,single=vac.filter(v=>v.stage>=2&&v.app<=1).length;
+$('#kpis').innerHTML=[[vac.length,'бос орын жарияланды'],[open,'орынға қазір өтінім қабылдануда'],[(vac.reduce((s,v)=>s+v.app,0)/vac.length).toFixed(1),'орташа үміткер / бір орын'],[single,'конкурс «қызыл жалаумен» белгіленді']].map(k=>`<div class="kpi card"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+
+// vacancies
+$('#fArea').innerHTML='<option value="">Барлығы</option>'+areas.map(a=>`<option>${a.n}</option>`).join('');
+$('#fSubj').innerHTML='<option value="">Барлығы</option>'+subs.map(s=>`<option>${s}</option>`).join('');
+function renderV(){const A=$('#fArea').value,S=$('#fSubj').value,L=$('#fLang').value,Q=$('#fQ').value.trim().toLowerCase();
+const r=vac.filter(v=>(!A||v.area===A)&&(!S||v.subj===S)&&(!L||v.lang===L)&&(!Q||(v.sch+v.id).toLowerCase().includes(Q)));
+$('#vcount').textContent=r.length+' бос орын табылды';
+$('#vlist').innerHTML=r.map(v=>`<article class="card vac"><div class="row"><code>${v.id}</code><span class="tag">${st[v.stage]}</span></div><h3>${v.subj}</h3><div>${v.sch}, ${v.area}</div><div class="row" style="margin-top:8px"><span>${v.load} сағ/апта · ${v.lang} тілі</span><span>${v.stage<2?'Мерзімі: '+v.end:v.app+' үміткер'}</span></div><button class="ghost" style="margin-top:12px;width:100%" data-id="${v.id}">Толығырақ</button></article>`).join('')||'<p>Сәйкес бос орын жоқ.</p>';
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>showV(b.dataset.id))}
+['#fArea','#fSubj','#fLang'].forEach(s=>$(s).onchange=renderV);$('#fQ').oninput=renderV;
+function showV(id){const v=vac.find(x=>x.id===id);const s=['Жарияланды','Құжат қабылдау','Комиссия','Нәтиже','Апелляция'];
+$('#dlgIn').innerHTML=`<code style="color:var(--br);font-weight:700">${v.id}</code><h2 style="margin-top:6px">${v.subj} мұғалімі</h2><p>${v.sch}, ${v.area} · ${v.load} сағ/апта · ${v.lang} тілі</p>
+<div class="steps">${s.map((x,i)=>`<div class="${i<v.stage+1?'done':i===v.stage+1?'now':''}">${x}</div>`).join('')}</div>
+<p><b>Құжат қабылдау:</b> хабарландырудан кейін 7 жұмыс күні. <b>Комиссия:</b> кемінде 5 адам, 5 жұмыс күнінде қарайды, отырыс бейнеге жазылады.</p>
+<p><b>Өтінім тек НОБД «Педагогті жұмысқа қабылдау» модулі арқылы, тегін.</b> Мектеп директоры да, таныс та сізді конкурсты айналып өткізе алмайды.</p>
+<p class="mut small">Хабарландыру коды осы сайтта тіркелген — бұл бос орын шын. Басқа біреу «бұл орын бос емес, бірақ ақшаға табамын» десе, ол алдап тұр.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="location.hash='calc';document.getElementById('dlg').close()">Балымды есептеу</button><button class="ghost" onclick="document.getElementById('dlg').close()">Жабу</button></div>`;
+$('#dlg').showModal()}
+$('#dlg').onclick=e=>{if(e.target.id==='dlg')$('#dlg').close()};
+
+// calc
+const crit=[{k:'edu',t:'Білім деңгейі',o:[['Техникалық және кәсіптік',1],['Жоғары, сырттай',2],['Жоғары, күндізгі',3]]},
+{k:'deg',t:'Ғылыми / академиялық дәреже',o:[['Жоқ',0],['Магистр',5],['PhD',10],['Ғылым докторы',15]]},
+{k:'cat',t:'Біліктілік санаты',o:[['Жоқ',0],['Педагог-модератор',2],['Педагог-сарапшы',5],['Педагог-зерттеуші',7],['Педагог-шебер',10]]},
+{k:'adm',t:'Әкімшілік / әдістемелік тәжірибе',o:[['Жоқ',0],['1–3 жыл',2],['3 жылдан артық',5]]},
+{k:'rec',t:'Ұсыныс хат',o:[['Жоқ',0],['Бар',3]]},
+{k:'ach',t:'Соңғы 3 жылдағы жетістіктер',o:[['Жоқ',0],['Аудандық',0.5],['Облыстық',2],['Республикалық / халықаралық',5]]},
+{k:'pub',t:'Қоғамдық-педагогикалық жұмыс',o:[['Жоқ',0],['Мектеп деңгейі',0.5],['Аудан / облыс деңгейі',2]]},
+{k:'crs',t:'Біліктілікті арттыру курстары (саны)',n:1}];
+$('#cform').innerHTML=crit.map(c=>`<label><span class="small mut">${c.t}</span>${c.n?`<input type="number" min="0" max="20" value="2" id="c_${c.k}">`:`<select id="c_${c.k}">${c.o.map(o=>`<option value="${o[1]}">${o[0]}</option>`).join('')}</select>`}</label>`).join('');
+function calc(){let t=0;const parts=crit.map(c=>{let v=+$('#c_'+c.k).value||0;if(c.n)v=Math.min(v,20)*0.5;t+=v;return [c.t,v]});
+$('#ctot').textContent=t.toFixed(1).replace('.0','');
+$('#cbars').innerHTML=parts.map(p=>`<div><span>${p[0]}</span><i style="width:${Math.max(2,p[1]/15*100)}%"></i>${p[1]}</div>`).join('')}
+{const d={edu:'3',cat:'2',rec:'3',ach:'0.5',pub:'0.5'};for(const k in d)$('#c_'+k).value=d[k]}
+$('#cform').oninput=calc;calc();
+
+// results
+const comps=[{n:'Демо мектеп №12, математика (Ақтау қ.)',rows:[['U-4821',21.5,[21,22,21,21,22]],['U-1907',19,[19,19,20,18,19]],['U-3360',14.5,[15,14,14,15,14]]]},
+{n:'Демо мектеп №7, ағылшын тілі (Мұнайлы ауд.)',rows:[['U-5512',13,[19,18,19,20,18]],['U-0288',18.5,[18,19,18,18,19]],['U-7741',16,[15,16,14,16,15]]]},
+{n:'Демо мектеп №31, информатика (Бейнеу ауд.)',single:true,rows:[['U-9034',9.5,[12,13,12,12,13]]]}];
+$('#rSel').innerHTML=comps.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
+function renderR(){const c=comps[+$('#rSel').value];const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const rs=c.rows.map(r=>({id:r[0],sys:r[1],cm:r[2],a:avg(r[2])})).sort((x,y)=>y.a-x.a);const al=[];
+$('#rBody').innerHTML=rs.map((r,i)=>{const d=r.a-r.sys;const out=r.cm.map(x=>Math.abs(x-r.a)>=1.5);if(d>=3)al.push(`<b>${r.id}</b>: комиссия балы жүйе есептеген балдан ${d.toFixed(1)} балға жоғары. Комиссия себебін жазуға міндетті, іс бақылаушыға жіберілді.`);
+if(i===0&&rs.some(o=>o.sys>r.sys))al.push(`Жеңімпаз жүйе балы бойынша бірінші емес: құжатқа қарағанда ${rs.reduce((m,o)=>o.sys>m.sys?o:m).id} жоғары. Апелляция мерзімі ашық.`);
+return `<tr class="${i===0?'win':''}"><td>${i+1}</td><td><b>${r.id}</b></td><td>${r.sys}</td><td><div class="cm">${r.cm.map((x,j)=>`<span class="${out[j]?'x':''}">К${j+1}: ${x}</span>`).join('')}</div></td><td class="${d>=3?'flag':'good'}">${d>0?'+':''}${d.toFixed(1)}</td><td>${i===0?'Жеңімпаз':'—'}</td></tr>`}).join('');
+if(c.single)al.push('Конкурсқа бір ғана үміткер қатысты. Хабарландыру мерзімі мен таралуы тексеріледі.');
+$('#rAlerts').innerHTML=al.length?al.map(a=>`<div class="alert">⚑ ${a}</div>`).join(''):'<div class="alert" style="border-color:var(--ok)">Ауытқу жоқ: комиссия балы жүйе есебіне сәйкес.</div>'}
+$('#rSel').onchange=renderR;renderR();
+
+// check
+const qs=['Сізден қолма-қол ақша немесе картаға аудару сұрады ма?','«Конкурсқа қатыспай-ақ орналасасың» деді ме?','Ұсыныс жасаған адам таныс, туыс не «делдал» ме (комиссия мүшесі емес)?','Нақты бос орын коды мен хабарландыру көрсетпеді ме?','Асықтырды ма: «бүгін төлемесең, орын кетеді»?','Қолхат, шарт, ресми құжат беруден бас тартты ма?'];
+$('#quiz').innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q}</p><label><input type="radio" name="q${i}" value="1"> Иә</label><label><input type="radio" name="q${i}" value="0"> Жоқ</label></div>`).join('');
+window.judge=()=>{let y=0,n=0;qs.forEach((q,i)=>{const r=document.querySelector(`[name=q${i}]:checked`);if(r){n++;y+=+r.value}});
+const v=$('#verdict');if(n<qs.length){v.innerHTML='<p class="mut">Барлық сұраққа жауап беріңіз.</p>';return}
+v.innerHTML=y>=1?`<div class="verdict" style="background:color-mix(in srgb,var(--warn) 18%,transparent)">${y} қауіп белгісі. Бұл — алаяқтық немесе пара схемасы. Ақша бермеңіз, хат-хабарды сақтаңыз және 1424 немесе 102 нөміріне хабарлаңыз. <a href="#report">Хабарлау формасы</a></div>`:`<div class="verdict" style="background:color-mix(in srgb,var(--ok) 18%,transparent)">Қауіп белгісі жоқ. Бірақ есте сақтаңыз: орынға тек НОБД модулі арқылы, тегін конкурспен орналасасыз.</div>`};
+window.checkId=()=>{const q=$('#idQ').value.trim().toUpperCase();const v=vac.find(x=>x.id===q);
+$('#idRes').innerHTML=!q?'':v?`<p class="good">✓ Тіркелген бос орын: ${v.subj}, ${v.sch}, ${v.area}. Өтінім тек НОБД арқылы, тегін.</p>`:`<p class="flag">✗ Мұндай код тізілімде жоқ. Хабарландырусыз «бос орын» болмайды — бұл алаяқтық белгісі.</p>`};
+const cs=[['Түркістан обл. (1 орын)',1000],['Маңғыстау обл.',750],['Тараз',700],['Шымкент (логопед)',650],['Директор ісі',200]];
+$('#cases').innerHTML=cs.map(c=>`<div><span>${c[0]}</span><i style="width:${c[1]/14}%"></i>${c[1]} мың ₸</div>`).join('');
+
+// report
+$('#rform').onsubmit=e=>{e.preventDefault();$('#rOk').innerHTML=`<p class="good">Демо: хабарлама тіркелді, нөмірі R-${Math.floor(1000+Math.random()*9000)}. Прототипте ешқайда жіберілмейді.</p>`};
+
+// stats
+const hb=(el,arr,max,hot)=>$(el).innerHTML=arr.map(a=>`<div><span>${a[0]}</span><i class="${a[1]>=hot?'hot':''}" style="width:${a[1]/max*100}%"></i><b>${a[1]}</b></div>`).join('');
+hb('#s1',[['Бейнеу ауд.',38],['Қарақия ауд.',31],['Маңғыстау ауд.',27],['Түпқараған ауд.',22],['Мұнайлы ауд.',14],['Жаңаөзен қ.',11],['Ақтау қ.',6]],40,25);
+hb('#s2',[['Қарақия ауд.',18],['Бейнеу ауд.',12],['Мұнайлы ауд.',9],['Маңғыстау ауд.',7],['Жаңаөзен қ.',5],['Түпқараған ауд.',4],['Ақтау қ.',3]],20,10);
+hb('#s3',[['Ақтау қ.',6.4],['Жаңаөзен қ.',4.8],['Мұнайлы ауд.',4.1],['Түпқараған ауд.',2.3],['Маңғыстау ауд.',1.9],['Қарақия ауд.',1.6],['Бейнеу ауд.',1.3]],7,99);
+hb('#s4',[['Ашық конкурс',66.7],['Таныс арқылы',23.8],['Бейресми төлем сұралған',19],['Әділдікке нақты жауап бере алмады',57.1],['«Таныстық кейде әсер етеді»',42.9]],70,999);
+
+// routing
+const views=['home','vacancies','calc','results','check','report','stats'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
+views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+if(v==='vacancies')renderV();window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
